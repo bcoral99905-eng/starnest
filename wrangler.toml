@@ -1,0 +1,54 @@
+# StarNest Cloudflare Configuration
+
+name = "starnest"
+main = ".next/server/app/page.js"
+compatibility_date = "2024-01-01"
+
+# Site configuration
+[site]
+bucket = "./public"
+
+# Build command
+[build]
+command = "npm run build"
+cwd = "."
+
+# D1 Database Binding
+[[d1_databases]]
+binding = "DB"
+database_name = "starnest-db"
+database_id = "your-database-id"
+
+# R2 Storage Binding
+[[r2_buckets]]
+binding = "STORAGE"
+bucket_name = "starnest-uploads"
+
+# Environment Variables
+[vars]
+NEXT_PUBLIC_APP_URL = "https://starnest.pages.dev"
+
+# Production Environment Variables (secrets)
+# Use: wrangler secret put <KEY> --namespace production
+#
+# secrets:
+#   - OPENAI_API_KEY
+#   - STRIPE_SECRET_KEY
+#   - STRIPE_WEBHOOK_SECRET
+#   - CLOUDFLARE_R2_ACCESS_KEY
+#   - CLOUDFLARE_R2_SECRET_KEY
+#   - CLOUDFLARE_R2_ACCOUNT_ID
+
+# Worker configuration for API routes
+[[routes]]
+pattern = "/api/*"
+zone_name = "your-domain.com"
+
+# Headers for security and caching
+[[headers]]
+for = "/*"
+[headers.values]
+X-Frame-Options = "DENY"
+X-Content-Type-Options = "nosniff"
+X-XSS-Protection = "1; mode=block"
+Referrer-Policy = "strict-origin-when-cross-origin"
